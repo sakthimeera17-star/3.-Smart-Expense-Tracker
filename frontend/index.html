@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Smart Expense Tracker</h1>
+        <button id="themeToggle">🌙 Dark Mode</button>
+    </header>
+
+    <!-- Authentication Section -->
+    <section id="authSection">
+
+        <h2>Login</h2>
+
+        <form id="loginForm">
+            <input type="email" id="loginEmail"
+                placeholder="Enter Email" required>
+
+            <input type="password" id="loginPassword"
+                placeholder="Enter Password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <h2>Register</h2>
+
+        <form id="registerForm">
+            <input type="text" id="registerName"
+                placeholder="Enter Name" required>
+
+            <input type="email" id="registerEmail"
+                placeholder="Enter Email" required>
+
+            <input type="password" id="registerPassword"
+                placeholder="Enter Password" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p id="authMessage"></p>
+
+    </section>
+
+    <!-- Dashboard Section -->
+    <main id="dashboardSection" style="display: none;">
+
+        <div class="user-info">
+            <h2>Dashboard</h2>
+            <p id="userInfo"></p>
+            <button id="logoutBtn">Logout</button>
+        </div>
+
+        <!-- Summary Cards -->
+        <section class="summary">
+
+            <div class="card income">
+                <h3>Total Income</h3>
+                <p id="totalIncome">₹0</p>
+            </div>
+
+            <div class="card expense">
+                <h3>Total Expense</h3>
+                <p id="totalExpense">₹0</p>
+            </div>
+
+            <div class="card balance">
+                <h3>Balance</h3>
+                <p id="balance">₹0</p>
+            </div>
+
+        </section>
+
+        <!-- Add Transaction -->
+        <section class="transaction-section">
+
+            <h2>Add Transaction</h2>
+
+            <form id="expenseForm">
+
+                <input type="text" id="title"
+                    placeholder="Transaction Title" required>
+
+                <input type="number" id="amount"
+                    placeholder="Amount" min="1" required>
+
+                <select id="type" required>
+                    <option value="">Select Type</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Food">Food</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <button type="submit">Add Transaction</button>
+
+            </form>
+
+        </section>
+
+        <!-- Charts -->
+        <section class="charts">
+
+            <div class="chart-box">
+                <h2>Income vs Expense</h2>
+                <canvas id="incomeExpenseChart"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <h2>Category Expenses</h2>
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+        </section>
+
+        <!-- Monthly Report -->
+        <section class="monthly-report">
+
+            <h2>Monthly Report</h2>
+
+            <input type="month" id="reportMonth">
+
+            <button id="reportBtn">Generate Report</button>
+
+            <p id="reportResult"></p>
+
+        </section>
+
+        <!-- Monthly Budget -->
+        <section class="monthly-report">
+
+            <h2>Monthly Budget</h2>
+
+            <form id="budgetForm">
+
+                <input type="month" id="budgetMonth" required>
+
+                <input type="number" id="budgetAmount"
+                    placeholder="Enter Budget Amount"
+                    min="1" required>
+
+                <button type="submit">Set Budget</button>
+
+            </form>
+
+            <p id="budgetStatus"></p>
+
+            <div class="budget-progress">
+                <div id="budgetProgressBar"></div>
+            </div>
+
+            <p id="budgetPercent"></p>
+
+        </section>
+
+        <!-- Financial Goals -->
+        <section class="monthly-report">
+
+            <h2>Financial Goals</h2>
+
+            <form id="goalForm">
+
+                <input type="text" id="goalName"
+                    placeholder="Enter Goal Name" required>
+
+                <input type="number" id="goalTarget"
+                    placeholder="Target Amount"
+                    min="1" required>
+
+                <input type="number" id="goalSaved"
+                    placeholder="Amount Saved"
+                    min="0" required>
+
+                <button type="submit">Save Goal</button>
+
+            </form>
+
+            <p id="goalStatus"></p>
+
+            <div class="goal-progress">
+                <div id="goalProgressBar"></div>
+            </div>
+
+            <p id="goalPercent"></p>
+
+        </section>
+
+        <!-- Transaction History -->
+        <section class="history-section">
+
+            <h2>Transaction History</h2>
+
+            <div class="filters">
+
+                <input type="text" id="searchInput"
+                    placeholder="Search Transaction">
+
+                <select id="filterType">
+                    <option value="all">All Types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <select id="filterCategory">
+                    <option value="all">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="sortBy">
+                    <option value="latest">Latest</option>
+                    <option value="oldest">Oldest</option>
+                    <option value="high">Highest Amount</option>
+                    <option value="low">Lowest Amount</option>
+                </select>
+
+                <button id="exportBtn">Export CSV</button>
+
+            </div>
+
+            <ul id="transactionList"></ul>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
