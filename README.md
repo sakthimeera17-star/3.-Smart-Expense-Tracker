@@ -59,3 +59,10 @@ BTech Information Technology Student
 **Step 5:** Press `Ctrl + S` to save.
 
 Once completed, type **done**. Then we'll update it on GitHub.
+## 📸 Project Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Dashboard View 2
+![Dashboard 2](screenshots/dashboard-2.png)
